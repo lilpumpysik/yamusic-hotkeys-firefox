@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "YaMusic Hotkeys",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Пульт и горячие клавиши для Яндекс Музыки: управление плеером с любой вкладки, защита от снятия лайка и опциональные глобальные хоткеи поверх игр.",
   "browser_specific_settings": {
     "gecko": {
