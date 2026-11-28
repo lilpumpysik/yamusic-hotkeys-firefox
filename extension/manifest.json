@@ -5,7 +5,7 @@
   "description": "Пульт и горячие клавиши для Яндекс Музыки: управление плеером с любой вкладки, защита от снятия лайка и опциональные глобальные хоткеи поверх игр.",
   "browser_specific_settings": {
     "gecko": {
-      "id": "{9bface30-ac80-4543-9636-9a25872ca9cc}",
+      "id": "yamusic-hotkeys@lilpumpysik.github.io",
       "strict_min_version": "140.0",
       "data_collection_permissions": {
         "required": ["none"]

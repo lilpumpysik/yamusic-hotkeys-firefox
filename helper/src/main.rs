@@ -10,9 +10,9 @@ use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 use std::thread;
 
-const HOST_VERSION: &str = "1.0.0-rust";
+const HOST_VERSION: &str = "1.0.1-rust";
 const HOST_NAME: &str = "yamusic_hotkeys_helper";
-const EXTENSION_ID: &str = "{9bface30-ac80-4543-9636-9a25872ca9cc}";
+const EXTENSION_ID: &str = "yamusic-hotkeys@lilpumpysik.github.io";
 const INSTALL_DIR_NAME: &str = "YaMusicHotkeys";
 const INSTALL_EXE_NAME: &str = "yamusic-hotkeys-helper.exe";
 const REG_SUBKEY: &str = "SOFTWARE\\Mozilla\\NativeMessagingHosts\\yamusic_hotkeys_helper";
