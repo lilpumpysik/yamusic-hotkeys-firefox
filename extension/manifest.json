@@ -41,19 +41,19 @@
   "commands": {
     "toggle": {
       "suggested_key": {
-        "default": "Ctrl+Alt+P"
+        "default": "Alt+8"
       },
       "description": "Воспроизведение / Пауза"
     },
     "next": {
       "suggested_key": {
-        "default": "Ctrl+Alt+Right"
+        "default": "Alt+0"
       },
       "description": "Следующий трек"
     },
     "prev": {
       "suggested_key": {
-        "default": "Ctrl+Alt+Left"
+        "default": "Alt+9"
       },
       "description": "Предыдущий трек"
     },

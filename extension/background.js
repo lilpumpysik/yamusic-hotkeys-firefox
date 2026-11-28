@@ -16,10 +16,10 @@ const DEFAULT_SETTINGS = {
   globalEnabled: false,
   lockUnlike: true,
   bindings: {
-    toggle: 'Ctrl+Alt+P',
-    next: 'Ctrl+Alt+Right',
-    prev: 'Ctrl+Alt+Left',
-    like: 'Ctrl+Alt+L',
+    toggle: 'Alt+8',
+    next: 'Alt+0',
+    prev: 'Alt+9',
+    like: 'Alt+Equal',
     mute: '',
     volume_up: '',
     volume_down: ''
