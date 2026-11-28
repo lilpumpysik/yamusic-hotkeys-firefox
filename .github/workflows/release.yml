@@ -1,0 +1,51 @@
+name: Build Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Test & build Rust helper
+        working-directory: helper
+        run: |
+          cargo test
+          cargo build --release
+
+      - name: Package extension for AMO
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item helper\target\release\yamusic-hotkeys-helper.exe dist\yamusic-hotkeys-helper.exe
+          python -c "
+          import os, zipfile
+          files = [
+              'manifest.json', 'background.js', 'bridge.js', 'content.js',
+              'popup.html', 'popup.css', 'popup.js',
+              'icons/icon16.png', 'icons/icon32.png', 'icons/icon48.png', 'icons/icon128.png'
+          ]
+          with zipfile.ZipFile('dist/yamusic-hotkeys-amo.zip', 'w', zipfile.ZIP_DEFLATED) as zf:
+              for rel in files:
+                  zf.write(os.path.join('extension', rel.replace('/', os.sep)), arcname=rel)
+          "
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/yamusic-hotkeys-helper.exe
+            dist/yamusic-hotkeys-amo.zip

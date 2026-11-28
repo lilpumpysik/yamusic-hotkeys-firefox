@@ -1,0 +1,101 @@
+{
+  "manifest_version": 3,
+  "name": "YaMusic Hotkeys",
+  "version": "1.0.0",
+  "description": "Пульт и горячие клавиши для Яндекс Музыки: управление плеером с любой вкладки, защита от снятия лайка и опциональные глобальные хоткеи поверх игр.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{9bface30-ac80-4543-9636-9a25872ca9cc}",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "YaMusic Hotkeys",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "permissions": ["storage", "scripting", "alarms"],
+  "optional_permissions": ["nativeMessaging"],
+  "host_permissions": [
+    "https://music.yandex.ru/*",
+    "https://music.yandex.com/*",
+    "https://music.yandex.by/*",
+    "https://music.yandex.kz/*",
+    "https://music.yandex.uz/*"
+  ],
+  "commands": {
+    "toggle": {
+      "suggested_key": {
+        "default": "Ctrl+Alt+P"
+      },
+      "description": "Воспроизведение / Пауза"
+    },
+    "next": {
+      "suggested_key": {
+        "default": "Ctrl+Alt+Right"
+      },
+      "description": "Следующий трек"
+    },
+    "prev": {
+      "suggested_key": {
+        "default": "Ctrl+Alt+Left"
+      },
+      "description": "Предыдущий трек"
+    },
+    "like": {
+      "suggested_key": {
+        "default": "Ctrl+Alt+L"
+      },
+      "description": "Нравится (лайк трека)"
+    },
+    "mute": {
+      "description": "Включить / выключить звук"
+    },
+    "volume_up": {
+      "description": "Прибавить громкость (+10%)"
+    },
+    "volume_down": {
+      "description": "Убавить громкость (-10%)"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://music.yandex.ru/*",
+        "https://music.yandex.com/*",
+        "https://music.yandex.by/*",
+        "https://music.yandex.kz/*",
+        "https://music.yandex.uz/*"
+      ],
+      "js": ["bridge.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://music.yandex.ru/*",
+        "https://music.yandex.com/*",
+        "https://music.yandex.by/*",
+        "https://music.yandex.kz/*",
+        "https://music.yandex.uz/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=352">
+  <title>YaMusic Hotkeys</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+    <header class="hdr">
+      <div class="brand">
+        <img class="brand-ico" src="icons/icon32.png" alt="">
+        <span class="brand-txt">YaMusic</span>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab active" id="tab-player" role="tab" aria-selected="true">Плеер</button>
+        <button class="tab" id="tab-keys" role="tab" aria-selected="false">Клавиши</button>
+      </nav>
+    </header>
+
+    <main id="pane-player" class="pane">
+      <section id="st-loading" class="center-box">
+        <div class="spin"></div>
+        <p class="sub" id="loading-msg">Подключение…</p>
+      </section>
+
+      <section id="st-empty" class="center-box" hidden>
+        <div class="badge-ico">
+          <svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>
+        </div>
+        <h1 id="empty-title">Яндекс Музыка не открыта</h1>
+        <p class="sub" id="empty-desc">Откройте вкладку с плеером или запустите её в фоне.</p>
+        <div class="btns-col">
+          <button class="btn-accent" id="btn-bg">Запустить в фоне</button>
+          <button class="btn-soft" id="btn-open">Открыть Яндекс Музыку</button>
+        </div>
+      </section>
+
+      <section id="st-player" class="player-box" hidden>
+        <div class="art-wrap">
+          <div class="art-glow" id="art-glow"></div>
+          <div class="art-frame">
+            <svg class="art-ph" viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>
+            <img id="art-img" alt="" hidden>
+          </div>
+        </div>
+
+        <div class="track-info">
+          <div class="track-title" id="track-title">—</div>
+          <div class="track-artist" id="track-artist"></div>
+        </div>
+
+        <div class="progress-wrap" id="seek-box">
+          <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Перемотка">
+          <div class="time-row"><span id="t-cur">0:00</span><span id="t-dur">0:00</span></div>
+        </div>
+
+        <div class="transport">
+          <button class="t-btn" id="btn-prev" aria-label="Предыдущий трек">
+            <svg viewBox="0 0 24 24"><path d="M6 5v14"/><path class="solid" d="M18.5 5.5v13L9 12l9.5-6.5Z"/></svg>
+          </button>
+          <button class="t-btn main" id="btn-play" aria-label="Играть / Пауза">
+            <svg id="svg-play" viewBox="0 0 24 24"><path class="solid" d="M8 5v14l11-7L8 5Z"/></svg>
+            <svg id="svg-pause" viewBox="0 0 24 24" style="display:none"><rect class="solid" x="6" y="5" width="4.2" height="14" rx="1.2"/><rect class="solid" x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg>
+          </button>
+          <button class="t-btn" id="btn-next" aria-label="Следующий трек">
+            <svg viewBox="0 0 24 24"><path d="M18 5v14"/><path class="solid" d="M5.5 5.5v13L15 12 5.5 5.5Z"/></svg>
+          </button>
+        </div>
+
+        <div class="bottom-bar">
+          <button class="s-btn" id="btn-like" aria-label="Нравится" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.9 3.6 5 6.6 5c1.9 0 3.5 1 5.4 3 1.9-2 3.5-3 5.4-3 3 0 5 2.9 3.8 6.2-1.7 4.7-9.2 9.3-9.2 9.3Z"/></svg>
+          </button>
+          <button class="s-btn" id="btn-mute" aria-label="Звук">
+            <svg viewBox="0 0 24 24"><path class="solid" d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z"/><path id="svg-vol-on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path id="svg-vol-off" d="m15.5 9.5 5 5m0-5-5 5" style="display:none"/></svg>
+          </button>
+          <input type="range" id="vol" min="0" max="100" value="100" aria-label="Громкость">
+          <button class="s-btn" id="btn-tab" aria-label="Перейти на вкладку Яндекс Музыки" title="Показать вкладку">
+            <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4 11 13M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <main id="pane-keys" class="pane keys-pane" hidden>
+      <div class="card">
+        <div class="card-row">
+          <div class="card-left">
+            <span class="dot" id="dot-host" data-st="off"></span>
+            <span class="card-title" id="host-title">Глобально (в играх): выкл.</span>
+          </div>
+          <label class="toggle" title="Включить глобальные хоткеи поверх игр">
+            <input type="checkbox" id="chk-global">
+            <span class="knob"></span>
+          </label>
+        </div>
+        <div class="card-sub-row">
+          <span class="card-sub" id="host-sub">Включите для работы при свёрнутом Firefox.</span>
+        </div>
+        <div class="host-actions" id="host-actions" hidden>
+          <a class="chip accent" id="lnk-download" href="https://github.com/lilpumpysik/yamusic-hotkeys-firefox/releases/latest/download/yamusic-hotkeys-helper.exe" target="_blank" rel="noopener">Скачать helper</a>
+          <button class="chip" id="btn-check-host" type="button">Проверить</button>
+          <a class="link-btn" id="lnk-source" href="https://github.com/lilpumpysik/yamusic-hotkeys-firefox" target="_blank" rel="noopener" title="Открыть исходный код на GitHub">Исходники</a>
+        </div>
+      </div>
+
+      <div class="card compact">
+        <div class="card-row">
+          <div class="card-stack">
+            <span class="card-title">Не снимать лайк хоткеем</span>
+            <span class="card-sub">Только добавлять в «Мне нравится»</span>
+          </div>
+          <label class="toggle" title="Повторное нажатие хоткея не уберёт лайк с уже добавленного трека">
+            <input type="checkbox" id="chk-lock-unlike">
+            <span class="knob"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="bind-list" id="bind-list"></div>
+
+      <div class="keys-foot">
+        <button class="link-btn" id="btn-reset">Сбросить</button>
+        <button class="chip" id="btn-ff-keys">Клавиши Firefox</button>
+      </div>
+    </main>
+
+    <div id="toast" role="alert" hidden></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
